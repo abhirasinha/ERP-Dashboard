@@ -34,3 +34,33 @@ npm install
 cp .env .env.local  # (edit credentials if needed)
 npm run seed        # creates demo users + sample courses
 npm run dev         # starts on http://localhost:5000
+
+## Render Deployment
+
+The backend connects only through `MONGODB_URI` and explicitly selects the existing
+`MargusDB` database. Do not use a localhost URI or commit Atlas credentials.
+
+### Backend service
+
+- Root Directory: `backend`
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Environment variables:
+  - `NODE_ENV=production`
+  - `MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/MargusDB?retryWrites=true&w=majority`
+  - `JWT_SECRET=<long-random-secret>`
+  - `CLIENT_URL=https://<frontend-service>.onrender.com`
+
+The Atlas URI must use the existing cluster and database. `MONGODB_URI` should be
+set in the Render dashboard, not committed to the repository.
+
+### Frontend service
+
+- Root Directory: `frontend`
+- Build Command: `npm install && npm run build`
+- Start Command: `npm start`
+- Environment variable:
+  - `NEXT_PUBLIC_API_URL=https://<backend-service>.onrender.com`
+
+The frontend normalizes this value and appends `/api` when needed. Set
+`CLIENT_URL` to the exact frontend URL, including `https://`.

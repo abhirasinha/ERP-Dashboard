@@ -1,7 +1,10 @@
 import axios from 'axios';
 
+const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+const apiRoot = (configuredApiUrl || 'http://localhost:5000').replace(/\/+$/, '');
+
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api',
+  baseURL: apiRoot.endsWith('/api') ? apiRoot : `${apiRoot}/api`,
   withCredentials: true,
 });
 
