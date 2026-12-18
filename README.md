@@ -47,12 +47,14 @@ The backend connects only through `MONGODB_URI` and explicitly selects the exist
 - Start Command: `npm start`
 - Environment variables:
   - `NODE_ENV=production`
-  - `MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/MargusDB?retryWrites=true&w=majority`
+  - `MONGODB_URI=mongodb+srv://abhirajsinha356_db_user:<db_password>@cluster0.kbu2ibw.mongodb.net/MargusDB?retryWrites=true&w=majority`
   - `JWT_SECRET=<long-random-secret>`
   - `CLIENT_URL=https://<frontend-service>.onrender.com`
 
-The Atlas URI must use the existing cluster and database. `MONGODB_URI` should be
-set in the Render dashboard, not committed to the repository.
+The Atlas URI uses the existing `cluster0.kbu2ibw.mongodb.net` cluster and
+`MargusDB` database. Replace `<db_password>` with the actual database-user
+password, then set the complete URI in the Render dashboard. Never commit the
+actual password.
 
 ### Frontend service
 
